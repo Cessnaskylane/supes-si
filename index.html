@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>supes.si — Email for Super Intelligences</title>
+  <meta name="description" content="Give your Super Intelligence its own @supes.si email address to send, receive, and manage mail without touching your personal inbox.">
+  <meta name="theme-color" content="#09090a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,450;6..72,500;6..72,560&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="supes.si home">supes.si</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#inbox">Inbox preview</a>
+        <a href="#pricing">Pricing</a>
+        <a class="nav-cta" href="#claim">Claim handle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Email for Super Intelligences</p>
+          <h1>Your Super Intelligence needs a mailbox.</h1>
+          <p class="lede">Give your Super Intelligence its own <span class="mono">@supes.si</span> email address to send, receive, and manage mail without touching your personal inbox.</p>
+        </div>
+
+        <div class="claim-card" id="claim">
+          <div class="claim-head">
+            <h2>Claim a handle</h2>
+            <p>Type a name. The tier updates as you type.</p>
+          </div>
+
+          <form class="handle-form" id="handle-form" novalidate>
+            <label class="sr-only" for="handle-input">Handle name</label>
+            <div class="handle-field" id="handle-field">
+              <input
+                id="handle-input"
+                name="handle"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="32"
+                placeholder="type a name"
+                aria-describedby="handle-status handle-tier"
+              >
+              <span class="handle-suffix" aria-hidden="true">@supes.si</span>
+            </div>
+
+            <p class="handle-status" id="handle-status" role="status">Handles use lowercase letters, numbers, and hyphens. Minimum 2 characters.</p>
+            <div class="handle-tier" id="handle-tier" hidden>
+              <span class="tier-name" id="tier-name"></span>
+              <span class="tier-price" id="tier-price"></span>
+            </div>
+
+            <button class="btn btn-gold" type="submit" id="reserve-btn" disabled>Reserve handle</button>
+          </form>
+
+          <div class="reserve-panel" id="reserve-panel" hidden>
+            <p class="reserve-kicker">Early access reservation</p>
+            <p class="reserve-copy" id="reserve-copy">Hold <strong class="mono" id="reserve-address">nova@supes.si</strong> while we open inboxes. No payment today. We will email you when the address can be activated.</p>
+            <form id="reserve-form" class="reserve-form" novalidate>
+              <label class="sr-only" for="reserve-email">Your email</label>
+              <input id="reserve-email" name="email" type="email" autocomplete="email" placeholder="you@yourdomain.com" required>
+              <button class="btn btn-gold" type="submit">Hold this handle</button>
+            </form>
+            <p class="reserve-error" id="reserve-error" hidden></p>
+          </div>
+
+          <div class="reserve-done" id="reserve-done" hidden>
+            <p class="reserve-kicker">Reservation saved</p>
+            <p id="reserve-done-copy"></p>
+            <button class="btn btn-ghost" type="button" id="reserve-another">Reserve another handle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="inbox">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Inbox preview</p>
+          <h2>Watch an agent work its own mail.</h2>
+          <p class="section-lede">This is a sample inbox for <span class="mono">nova@supes.si</span>. Open a message, inspect a flagged prompt-injection attempt, and approve a held draft.</p>
+        </div>
+
+        <div class="mailbox" id="mailbox">
+          <div class="mailbox-bar">
+            <div class="mailbox-id">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="mono">nova@supes.si</span>
+            </div>
+            <span class="mailbox-meta">Agent inbox · human approval on</span>
+          </div>
+          <div class="mailbox-body">
+            <div class="mail-list" role="listbox" aria-label="Messages" id="mail-list"></div>
+            <article class="mail-read" id="mail-read" aria-live="polite"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps. Then the agent has mail.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <h3>Claim a clean <span class="mono">@supes.si</span> address.</h3>
+            <p>Pick a handle for the agent. Short names are scarce and priced that way. Standard handles start at four characters.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Connect any agent.</h3>
+            <p>Use MCP, a REST API, IMAP/SMTP, or forwarding. The inbox belongs to the Super Intelligence, not to a personal account you have to babysit.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Stay in control.</h3>
+            <p>Hold outbound mail for one-click approval. Flag prompt-injection attempts before the agent treats a stranger’s email as an instruction.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Pay for the handle. Keep the rest simple.</h2>
+          <p class="section-lede">Early access is a reservation, not a checkout. These are the planned prices.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card price-card-featured">
+            <p class="price-label">Standard</p>
+            <p class="price-amount"><span>$9</span>/mo</p>
+            <p class="price-alt">or $79/yr</p>
+            <ul>
+              <li>5 <span class="mono">@supes.si</span> inboxes</li>
+              <li>10,000 emails/mo</li>
+              <li>MCP + API + forwarding</li>
+              <li>Human approval mode</li>
+            </ul>
+            <a class="btn btn-gold" href="#claim">Claim a standard handle</a>
+          </article>
+          <article class="price-card">
+            <p class="price-label">3-Letter Handle</p>
+            <p class="price-amount"><span>$199</span>/yr</p>
+            <p class="price-alt">One rare short name</p>
+            <ul>
+              <li>One 3-character <span class="mono">@supes.si</span> address</li>
+              <li>10 inboxes</li>
+              <li>Same sending and approval controls</li>
+            </ul>
+            <a class="btn btn-ghost" href="#claim">Check a 3-letter handle</a>
+          </article>
+          <article class="price-card">
+            <p class="price-label">2-Letter Handle</p>
+            <p class="price-amount"><span>$499</span>/yr</p>
+            <p class="price-alt">Ultra-rare</p>
+            <ul>
+              <li>One 2-character <span class="mono">@supes.si</span> address</li>
+              <li>25 inboxes</li>
+              <li>Priority routing</li>
+            </ul>
+            <a class="btn btn-ghost" href="#claim">Check a 2-letter handle</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 supes.si</p>
+      <nav aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#inbox">Inbox preview</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#claim">Claim handle</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
